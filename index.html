@@ -177,8 +177,8 @@ ol{list-style:none;margin:0;padding:0;counter-reset:n}
   </div>
   <div class="lights" id="lights"></div>
   <div class="bar">
-    <button class="side" id="pSnd" aria-pressed="true">🔊 Son</button>
-    <button class="go" id="pGo">▶ Jouer</button>
+    <button class="side" id="pSnd" aria-pressed="true">Son</button>
+    <button class="go" id="pGo">Jouer</button>
     <button class="side" id="pTap">Tap</button>
     <label class="auto"><input type="checkbox" id="pAuto"> Arrêter automatiquement après 5 mesures</label>
   </div>
@@ -413,7 +413,7 @@ $('pAuto').onchange=()=>{D.auto=$('pAuto').checked;save()};
 async function start(){
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();await ac.resume()}catch(e){return}
   run={next:ac.currentTime+.08,beat:0,sub:0,bars:0,endAt:0,timer:setInterval(sched,25)};queue=[];sched();paint();
-  $('pGo').textContent='■ Arrêter';$('pGo').classList.add('stop');
+  $('pGo').textContent='Arrêter';$('pGo').classList.add('stop');
   try{lock=await navigator.wakeLock.request('screen')}catch(e){}
 }
 function stop(){
@@ -421,7 +421,7 @@ function stop(){
   cancelAnimationFrame(raf);queue=[];
   document.querySelectorAll('.dot.on,.sd.on').forEach(x=>x.classList.remove('on'));
   $('play').classList.remove('pulse');
-  $('pGo').textContent='▶ Jouer';$('pGo').classList.remove('stop');
+  $('pGo').textContent='Jouer';$('pGo').classList.remove('stop');
   try{lock&&lock.release()}catch(e){}lock=null;
 }
 $('pGo').onclick=()=>run?stop():start();
